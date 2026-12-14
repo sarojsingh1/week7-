@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:5000
+@taskId = REPLACE_WITH_TASK_ID
+
+### API health check
+GET {{baseUrl}}/
+
+### 1. CREATE task (201)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete REST API assignment",
+  "description": "Build and test all required endpoints",
+  "isCompleted": false,
+  "dueDate": "2026-12-20T10:00:00.000Z"
+}
+
+### CREATE validation example (400)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "This request has no title"
+}
+
+### 2. READ ALL tasks (200)
+GET {{baseUrl}}/api/tasks
+
+### READ only completed tasks
+GET {{baseUrl}}/api/tasks?completed=true
+
+### READ only incomplete tasks
+GET {{baseUrl}}/api/tasks?completed=false
+
+### 3. READ ONE task (200 or 404)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### 4. UPDATE entire task with PUT (200)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Updated assignment task",
+  "description": "Updated description",
+  "isCompleted": true,
+  "dueDate": "2026-12-22T10:00:00.000Z"
+}
+
+### UPDATE selected fields with PATCH (200)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### 5. DELETE task (200)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}

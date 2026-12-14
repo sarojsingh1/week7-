@@ -1,0 +1,56 @@
+
+@baseUrl = http://localhost:5000/api/tasks
+@taskId = PASTE_YOUR_TASK_ID_HERE
+
+### 1. CREATE TASK
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Test REST API",
+  "description": "Testing task creation",
+  "completed": false
+}
+
+### 2. READ ALL TASKS
+GET {{baseUrl}}
+
+### 3. READ COMPLETED TASKS
+GET {{baseUrl}}?completed=true
+
+### 4. READ INCOMPLETE TASKS
+GET {{baseUrl}}?completed=false
+
+### 5. READ INDIVIDUAL TASK
+GET {{baseUrl}}/{{taskId}}
+
+### 6. UPDATE TASK
+PUT {{baseUrl}}/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Updated REST API Task",
+  "description": "Successfully tested PUT request",
+  "completed": true
+}
+
+### 7. TEST MISSING TITLE
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "description": "Task without title",
+  "completed": false
+}
+
+### 8. TEST NONEXISTENT TASK
+GET {{baseUrl}}/507f1f77bcf86cd799439011
+
+### 9. TEST INVALID TASK ID
+GET {{baseUrl}}/invalid-id
+
+### 10. DELETE TASK
+DELETE {{baseUrl}}/{{taskId}}
+
+### 11. VERIFY DELETION
+GET {{baseUrl}}/{{taskId}}
